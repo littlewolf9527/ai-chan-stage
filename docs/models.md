@@ -4,16 +4,16 @@
 
 ## 下载清单
 
-在仓库的 **Releases → Assets** 按下表文件名选包。只想在浏览器里玩，选 `AI-Chan-Web.zip`（290.5 MiB），见[网页版说明](web.md)。GitHub 自动生成的源码压缩包包含网页源码和美术分层。VTS 和 Cubism 分开下载。
+在仓库的 **Releases → Assets** 按下表文件名选包。只想在浏览器里玩，选 [`AI-Chan-Web.zip`](https://github.com/littlewolf9527/ai-chan-stage/releases/download/v1.0.0/AI-Chan-Web.zip)（290.5 MiB），见[网页版说明](web.md)。GitHub 自动生成的源码压缩包包含网页源码和美术分层。VTS 和 Cubism 分开下载。
 
 | 角色与按键说明 | VTS 运行包 | Cubism 工程 |
 | --- | --- | --- |
-| [奈奈 Gemini](vts/Gemini.md) | v21 · `Gemini-VTS.zip`<br>60.9 MiB | v20 · `Gemini-Cubism.zip`<br>120.5 MiB |
-| [鲸鱼 DeepSeek](vts/DeepSeek.md) | v15 · `DeepSeek-VTS.zip`<br>77.1 MiB | v14 · `DeepSeek-Cubism.zip`<br>155.5 MiB |
-| [白龙 GPT](vts/GPT.md) | v21 · `GPT-VTS.zip`<br>141.2 MiB | v20 · `GPT-Cubism.zip`<br>288.9 MiB |
-| [千问 Qwen](vts/Qwen.md) | v11 · `Qwen-VTS.zip`<br>83.3 MiB | v10 · `Qwen-Cubism.zip`<br>166.7 MiB |
-| [小狐狸 GLM](vts/GLM.md) | v30 · `GLM-VTS.zip`<br>62.2 MiB | v29 · `GLM-Cubism.zip`<br>120.5 MiB |
-| [Kimi (WIP)](vts/Kimi.md) | v10 · `Kimi-VTS.zip`<br>70.0 MiB | v9 · `Kimi-Cubism.zip`<br>150.4 MiB |
+| [奈奈 Gemini](vts/Gemini.md) | v21 · [`Gemini-VTS.zip`](https://github.com/littlewolf9527/ai-chan-stage/releases/download/v1.0.0/Gemini-VTS.zip)<br>60.9 MiB | v20 · [`Gemini-Cubism.zip`](https://github.com/littlewolf9527/ai-chan-stage/releases/download/v1.0.0/Gemini-Cubism.zip)<br>120.5 MiB |
+| [鲸鱼 DeepSeek](vts/DeepSeek.md) | v15 · [`DeepSeek-VTS.zip`](https://github.com/littlewolf9527/ai-chan-stage/releases/download/v1.0.0/DeepSeek-VTS.zip)<br>77.1 MiB | v14 · [`DeepSeek-Cubism.zip`](https://github.com/littlewolf9527/ai-chan-stage/releases/download/v1.0.0/DeepSeek-Cubism.zip)<br>155.5 MiB |
+| [白龙 GPT](vts/GPT.md) | v21 · [`GPT-VTS.zip`](https://github.com/littlewolf9527/ai-chan-stage/releases/download/v1.0.0/GPT-VTS.zip)<br>141.2 MiB | v20 · [`GPT-Cubism.zip`](https://github.com/littlewolf9527/ai-chan-stage/releases/download/v1.0.0/GPT-Cubism.zip)<br>288.9 MiB |
+| [千问 Qwen](vts/Qwen.md) | v11 · [`Qwen-VTS.zip`](https://github.com/littlewolf9527/ai-chan-stage/releases/download/v1.0.0/Qwen-VTS.zip)<br>83.3 MiB | v10 · [`Qwen-Cubism.zip`](https://github.com/littlewolf9527/ai-chan-stage/releases/download/v1.0.0/Qwen-Cubism.zip)<br>166.7 MiB |
+| [小狐狸 GLM](vts/GLM.md) | v30 · [`GLM-VTS.zip`](https://github.com/littlewolf9527/ai-chan-stage/releases/download/v1.0.0/GLM-VTS.zip)<br>62.2 MiB | v29 · [`GLM-Cubism.zip`](https://github.com/littlewolf9527/ai-chan-stage/releases/download/v1.0.0/GLM-Cubism.zip)<br>120.5 MiB |
+| [Kimi (WIP)](vts/Kimi.md) | v10 · [`Kimi-VTS.zip`](https://github.com/littlewolf9527/ai-chan-stage/releases/download/v1.0.0/Kimi-VTS.zip)<br>70.0 MiB | v9 · [`Kimi-Cubism.zip`](https://github.com/littlewolf9527/ai-chan-stage/releases/download/v1.0.0/Kimi-Cubism.zip)<br>150.4 MiB |
 
 ## VTS
 

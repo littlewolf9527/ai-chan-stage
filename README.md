@@ -81,7 +81,7 @@
 
 ## 第一次见面
 
-**网页**　从 Releases 下载 `AI-Chan-Web.zip` 并解压，或直接使用本仓库。进入 `index.html` 所在目录，启动本地服务。
+**网页**　从 Releases 下载 [`AI-Chan-Web.zip`](https://github.com/littlewolf9527/ai-chan-stage/releases/download/v1.0.0/AI-Chan-Web.zip) 并解压，或直接使用本仓库。进入 `index.html` 所在目录，启动本地服务。
 
 ```sh
 python3 -m http.server 8772 --bind 127.0.0.1
@@ -89,7 +89,7 @@ python3 -m http.server 8772 --bind 127.0.0.1
 
 打开 [本地舞台](http://127.0.0.1:8772/)，移动鼠标让奈奈看向你。按 `G` 换短发，按 `R` 看双子星辉。Windows 使用 Python 启动器时可把 `python3` 换成 `py -3`。直接双击 HTML 会遇到浏览器的本地文件限制。
 
-**VTube Studio**　从 [下载清单](docs/models.md) 选一位。例如解压 `GLM-VTS.zip`，将里面的 `GLM` 文件夹放进 VTS 的 `Live2DModels`。选中她，点一下舞台，按 `F` 抱书，再按 `D` 摇铃。原生按键无需摄像头或插件。
+**VTube Studio**　从 [下载清单](docs/models.md) 选一位。例如解压 [`GLM-VTS.zip`](https://github.com/littlewolf9527/ai-chan-stage/releases/download/v1.0.0/GLM-VTS.zip)，将里面的 `GLM` 文件夹放进 VTS 的 `Live2DModels`。选中她，点一下舞台，按 `F` 抱书，再按 `D` 摇铃。原生按键无需摄像头或插件。
 
 **Cubism**　想改绑定，选同名的 `*-Cubism.zip`。用工程副本编辑，保留 VTS 包里的表情、动作和追踪配置。[工程版本与兼容性](docs/models.md#cubism)
 

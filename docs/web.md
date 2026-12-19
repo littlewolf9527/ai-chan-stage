@@ -2,7 +2,7 @@
 
 [回到合照](../README.md) · [English](web.en.md) · [VTS 和可编辑工程](models.md)
 
-网页一次显示一位角色。下载 `AI-Chan-Web.zip` 或使用源码仓库。轻量包只含六位的当前造型和运行文件，开发与测试需要完整仓库。
+网页一次显示一位角色。下载 [`AI-Chan-Web.zip`](https://github.com/littlewolf9527/ai-chan-stage/releases/download/v1.0.0/AI-Chan-Web.zip) 或使用源码仓库。轻量包只含六位的当前造型和运行文件，开发与测试需要完整仓库。
 
 ## 快速上手
 

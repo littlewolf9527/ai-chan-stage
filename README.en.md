@@ -81,7 +81,7 @@ Select a portrait for that character’s VTS controls and tracking guide in Chin
 
 ## First steps
 
-**Web**　Extract `AI-Chan-Web.zip` from Releases or use this repository. In the folder containing `index.html`, run the following command.
+**Web**　Extract [`AI-Chan-Web.zip`](https://github.com/littlewolf9527/ai-chan-stage/releases/download/v1.0.0/AI-Chan-Web.zip) from Releases or use this repository. In the folder containing `index.html`, run the following command.
 
 ```sh
 python3 -m http.server 8772 --bind 127.0.0.1
@@ -89,7 +89,7 @@ python3 -m http.server 8772 --bind 127.0.0.1
 
 Open the [local stage](http://127.0.0.1:8772/) and move your mouse to catch Gemini’s eye. Press `G` for short hair, then `R` for twin stars. On Windows, you can replace `python3` with `py -3`. Opening the HTML file directly can block modules and textures.
 
-**VTube Studio**　Choose a [runtime package](docs/models.en.md). For example, extract `GLM-VTS.zip`, move the entire `GLM` folder into `Live2DModels`, select GLM and click the stage. Press `F` for her book and `D` to ring the bells. Native hotkeys work without a camera or a plugin.
+**VTube Studio**　Choose a [runtime package](docs/models.en.md). For example, extract [`GLM-VTS.zip`](https://github.com/littlewolf9527/ai-chan-stage/releases/download/v1.0.0/GLM-VTS.zip), move the entire `GLM` folder into `Live2DModels`, select GLM and click the stage. Press `F` for her book and `D` to ring the bells. Native hotkeys work without a camera or a plugin.
 
 **Cubism**　Choose the matching `*-Cubism.zip`. Edit a copy and keep the runtime package for its expressions, motions and tracking settings. [Versions and compatibility](docs/models.en.md#cubism)
 

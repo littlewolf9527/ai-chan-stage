@@ -2,7 +2,7 @@
 
 [Back to the cast](../README.en.md) · [简体中文](web.md) · [Models](models.en.md)
 
-The stage shows one character at a time. Choose `AI-Chan-Web.zip` or the source repository. The smaller package contains the current cast and outfits. Development and tests use the full repository.
+The stage shows one character at a time. Choose [`AI-Chan-Web.zip`](https://github.com/littlewolf9527/ai-chan-stage/releases/download/v1.0.0/AI-Chan-Web.zip) or the source repository. The smaller package contains the current cast and outfits. Development and tests use the full repository.
 
 ## Quick Start
 
