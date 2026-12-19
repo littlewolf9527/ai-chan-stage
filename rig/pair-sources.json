@@ -1,0 +1,58 @@
+{
+  "upstream": "https://github.com/lmy414/ai-chan-sheets",
+  "revision": "4a294d719f95c16ddb17a86fc8ec89d861864890",
+  "files": {
+    "glm": {
+      "original.png": {
+        "path": "参考原图/01_智谱GLM娘_阔耳狐娘/原图_立绘_全身.png",
+        "sha": "31be721be397a7b9c030b59876263a3e7815d5ee"
+      },
+      "01_turnaround.png": {
+        "path": "设定图/01_智谱GLM娘_阔耳狐娘/原图切片/横版完整设定图_01_三视图_原图.png",
+        "sha": "c3c3be7662e192e0eec672389d9f7e67f1f0efbb"
+      },
+      "02_expressions.png": {
+        "path": "设定图/01_智谱GLM娘_阔耳狐娘/原图切片/横版完整设定图_02_表情_原图.png",
+        "sha": "d5180764dab1bb59ea5eb10243f81ab7428472ae"
+      },
+      "03_clothing.png": {
+        "path": "设定图/01_智谱GLM娘_阔耳狐娘/原图切片/横版完整设定图_03_服装_原图.png",
+        "sha": "833990cc4e02b1870302d0f081f5acd03bb4c9eb"
+      },
+      "04_props.png": {
+        "path": "设定图/01_智谱GLM娘_阔耳狐娘/原图切片/横版完整设定图_04_道具细节_原图.png",
+        "sha": "081846515968c97909b071cd3cb69fb0d438b0dc"
+      },
+      "layout.json": {
+        "path": "设定图/01_智谱GLM娘_阔耳狐娘/拼接布局与素材索引.json",
+        "sha": "7db47a1c4597c1fa517e3e3c9b0b370bbb26ff61"
+      }
+    },
+    "kimi": {
+      "original.png": {
+        "path": "参考原图/06_Kimi娘_Moonshot/原图_立绘_全身.png",
+        "sha": "5ec775a643d114ec405dce1cc4822fbd0edb579d"
+      },
+      "01_turnaround.png": {
+        "path": "设定图/06_Kimi娘_Moonshot/原图切片/横版完整设定图_01_三视图_原图.png",
+        "sha": "42bb671d15f09094dd722cb1a2e2893d94978ad9"
+      },
+      "02_expressions.png": {
+        "path": "设定图/06_Kimi娘_Moonshot/原图切片/横版完整设定图_02_表情_原图.png",
+        "sha": "00e99bd08269303ecf5ced365b385144ed31bbc5"
+      },
+      "03_clothing.png": {
+        "path": "设定图/06_Kimi娘_Moonshot/原图切片/横版完整设定图_03_服装_原图.png",
+        "sha": "62c240f7613a30763e3045201134e8c5b3c61197"
+      },
+      "04_props.png": {
+        "path": "设定图/06_Kimi娘_Moonshot/原图切片/横版完整设定图_04_道具细节_原图.png",
+        "sha": "70ddd71374f2b9d2b9d0ab331f03b886804c9213"
+      },
+      "layout.json": {
+        "path": "设定图/06_Kimi娘_Moonshot/拼接布局与素材索引.json",
+        "sha": "8105c1692cac4f4a93527702d4dd6f8d228dbf18"
+      }
+    }
+  }
+}

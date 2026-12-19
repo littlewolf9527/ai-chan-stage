@@ -1,0 +1,25 @@
+# OS metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+
+# Editor & local logs
+.vscode/
+.idea/
+*.swp
+*.log
+
+# Python / Node local caches
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+
+# Offline asset-slicing pipeline, raw reference unpacks & session handoff notes
+/HANDOFF.md
+/.memory/
+/internal_docs/
+/tools/
+/raw_sources/

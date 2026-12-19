@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>全身动作与取景检查</title>
+  <style>
+    body {
+      margin: 0;
+      background: #181b29;
+      color: #edf0fb;
+      font: 14px system-ui;
+    }
+    header,
+    nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    header {
+      padding: 12px 16px;
+      background: #23283b;
+    }
+    button,
+    a {
+      background: #353e5d;
+      color: inherit;
+      padding: 6px 14px;
+      border: 0;
+      border-radius: 6px;
+      cursor: pointer;
+      font: inherit;
+      text-decoration: none;
+    }
+    button[aria-pressed='true'] {
+      background: #abdefe;
+      color: #172535;
+    }
+    output {
+      padding: 6px 0;
+    }
+    canvas {
+      margin: auto;
+      display: block;
+      max-width: 100%;
+      max-height: calc(100vh - 106px);
+      object-fit: contain;
+    }
+    iframe {
+      position: fixed;
+      left: -900px;
+      top: 0;
+      border: 0;
+    }
+  </style>
+  <header>
+    <nav></nav>
+    <a></a><output>加载中</output>
+  </header>
+  <main></main>
+  <script type="module">
+    const panel = document.querySelector('main'),
+      info = document.querySelector('output'),
+      link = document.querySelector('a');
+    const params = new URLSearchParams(location.search);
+    const astra = params.get('outfit') === 'astra';
+    const art = astra ? 'restored' : params.get('art');
+    const dragon = ['sunburst', 'restored'].includes(art);
+    const portrait = params.has('portrait');
+    const variants = dragon ? ['gpt'] : ['glm', 'glm-book', 'kimi', 'deepseek', 'gpt', 'qwen', 'nainai'];
+    const [width, height] = portrait ? [395, 846] : [800, 800];
+    if (portrait) params.delete('portrait');
+    else params.set('portrait', '1');
+    link.href = '?' + params;
+    link.textContent = portrait ? '改测方形' : '改测竖屏';
+    const stage = document.createElement('iframe');
+    stage.width = width;
+    stage.height = height;
+    stage.title = '实机动作';
+    stage.src = '../index.html?cam=full&transparent=1&pose=center&char=' +
+      (dragon ? 'gpt&art=' + art : 'deepseek') + (astra ? '&outfit=astra' : '');
+    document.body.append(stage);
+    let frames = 0,
+      shots = 0,
+      edge = new Uint8Array(0);
+    const failures = new Map(),
+      nav = document.querySelector('nav');
+
+    function makeGrid(name, rows) {
+      const b = document.createElement('button'),
+        canvas = document.createElement('canvas');
+      canvas.width = 4 * width;
+      canvas.height = rows * height;
+      canvas.setAttribute('aria-label', name + '动作采样');
+      b.textContent = name;
+      b.onclick = () => {
+        panel.replaceChildren(canvas);
+        for (const button of nav.children) button.setAttribute('aria-pressed', button === b);
+      };
+      nav.append(b);
+      b.click();
+      return canvas.getContext('2d');
+    }
+    function inspect(r, key) {
+      const gl = r.gl,
+        w = gl.drawingBufferWidth,
+        h = gl.drawingBufferHeight;
+      if (gl.isContextLost() || !Object.values(r.meshes).every((m) => m.data.every(Number.isFinite)))
+        throw Error(key + ' 顶点或上下文异常');
+      if (edge.length < 4 * Math.max(w, h)) edge = new Uint8Array(4 * Math.max(w, h));
+      for (const [side, x, y, xs, ys] of [
+        ['左', 0, 0, 1, h],
+        ['右', w - 1, 0, 1, h],
+        ['顶', 0, h - 1, w, 1],
+        ['底', 0, 0, w, 1],
+      ]) {
+        gl.readPixels(x, y, xs, ys, gl.RGBA, gl.UNSIGNED_BYTE, edge);
+        for (let j = 3; j < xs * ys * 4; j += 4)
+          if (edge[j] > 25) {
+            const label = key + ' · ' + side;
+            failures.set(label, (failures.get(label) || 0) + 1);
+            break;
+          }
+      }
+      if (gl.getError()) throw Error(key + ' WebGL 错误');
+    }
+    async function run() {
+      const deadline = performance.now() + 30000;
+      while (!stage.contentWindow.__aichan?.renderer.ready) {
+        if (performance.now() > deadline) throw Error('请检查本地静态服务与 WebGL 2');
+        await new Promise(requestAnimationFrame);
+      }
+      const api = stage.contentWindow.__aichan,
+        r = api.renderer;
+      r.canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%';
+      // Read the transparent buffer immediately after the production draw, before compositing.
+      const draw = r.render.bind(r);
+      let next;
+      r.render = (state, dt) => {
+        draw(state, dt);
+        if (r.ready) next?.();
+      };
+      if (astra && r.outfit !== 'astra') throw Error('未载入 Astra 服装');
+      if (art === 'restored' && r.charDef.edition !== art) throw Error('未载入白龙精修版');
+      if (art === 'sunburst' && !r.charDef.parts.hair_front.file.startsWith('sunburst/')) throw Error('未载入白龙实验版');
+      for (const variant of variants) {
+        const book = variant === 'glm-book';
+        const id = book ? 'glm' : variant;
+        if (r.charId !== id) await api.switchCharacter(id, false);
+        if (r.charId !== id || !r.ready) throw Error(id + ' 加载失败');
+        if (book) stage.contentDocument.querySelector('[data-act="book_toggle"]').click();
+        if (r.armPose !== (book ? 'book' : 'free')) throw Error(variant + ' 手势状态不一致');
+        const name = r.charDef.title + (astra ? ' · Astra' : '') + (book ? ' · 抱书' : '');
+        // Kimi has only two direct interactions. Sample their actual
+        // buttons against the rig clock, including the end of the pat.
+        const clips = id === 'kimi'
+          ? r.charDef.partActions.map(a => ({ ...a, duration: 2 }))
+          : api.motions.clips;
+        if (!clips.length) throw Error(id + ' 未载入动作');
+        const c = makeGrid(name, clips.length);
+        for (const [i, clip] of clips.entries()) {
+          const label = name + ' · ' + clip.label;
+          const times = clip.action ? [0.08, 0.23, 0.5, 0.88]
+            : clip.id === 'tail_dance' || clip.label.includes('摆尾')
+              ? [0.11, 0.425, 0.59, 0.81]
+              : [0.17, 0.35, 0.52, 0.75];
+          let j = 0;
+          const start = api.bio.time;
+          if (clip.action) stage.contentDocument.querySelector('[data-act="' + clip.action + '"]').click();
+          else api.triggerMotion(clip.id);
+          await new Promise((resolve, reject) => {
+            next = () => {
+              try {
+                frames++;
+                inspect(r, label);
+                const elapsed = clip.action ? api.bio.time - start : api.motions.elapsed;
+                if (clip.action ? elapsed >= clip.duration : !api.motions.isPlaying) {
+                  next = null;
+                  resolve();
+                  return;
+                }
+                if (j >= 4 || elapsed < times[j] * clip.duration) return;
+                c.drawImage(r.canvas, j * width, i * height, width, height);
+                j++;
+                shots++;
+                info.textContent = label + ' · ' + shots + ' 张 · ' + frames + ' 帧';
+              } catch (e) {
+                next = null;
+                reject(e);
+              }
+            };
+          });
+          if (j !== 4) throw Error(label + ' 缺少关键帧');
+        }
+      }
+      info.textContent =
+        width +
+        ' × ' +
+        height +
+        ' · ' +
+        shots +
+        ' 张 · ' +
+        frames +
+        ' 帧 · ' +
+        (failures.size ? '触边 ' + JSON.stringify([...failures]) : '无触边、WebGL 错误或无效顶点');
+    }
+    run()
+      .catch((e) => (info.textContent = String(e)))
+      .finally(() => stage.remove());
+  </script>
+</html>

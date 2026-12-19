@@ -1,0 +1,173 @@
+{
+  "torso_legs": {
+    "file": "parts/native_torso_legs.png",
+    "texW": 2115,
+    "texH": 5157,
+    "x": 546.3,
+    "y": 461.4,
+    "w": 846,
+    "h": 2062.8
+  },
+  "arm_std_R": {
+    "file": "parts/native_arm_std_R.png",
+    "texW": 1431,
+    "texH": 4638,
+    "x": 314.1,
+    "y": 628.8,
+    "w": 572.4,
+    "h": 1855.2
+  },
+  "arm_std_L": {
+    "file": "parts/native_arm_std_L.png",
+    "texW": 1482,
+    "texH": 4740,
+    "x": 1034.1,
+    "y": 628.2,
+    "w": 592.8,
+    "h": 1896
+  },
+  "bodice_collar_overlay": {
+    "file": "parts/native_bodice_collar_overlay.png",
+    "texW": 633,
+    "texH": 699,
+    "x": 833.7,
+    "y": 559.8,
+    "w": 253.2,
+    "h": 279.6
+  },
+  "hair_back": {
+    "file": "parts/native_hair_back.png",
+    "texW": 2496,
+    "texH": 4640,
+    "x": 356.4,
+    "y": 277.38,
+    "w": 1217.4,
+    "h": 2263.2
+  },
+  "hair_front": {
+    "file": "parts/native_hair_front.png",
+    "texW": 1438,
+    "texH": 1140,
+    "x": 718.82,
+    "y": 239.16,
+    "w": 384.22,
+    "h": 304.59
+  },
+  "wing_R": {
+    "file": "parts/native_wing_R.png",
+    "texW": 1290,
+    "texH": 1085,
+    "x": 194.68000000000006,
+    "y": 488,
+    "w": 663,
+    "h": 504.71
+  },
+  "wing_L": {
+    "file": "parts/native_wing_L.png",
+    "texW": 1290,
+    "texH": 1086,
+    "x": 1062.3200000000002,
+    "y": 488,
+    "w": 663,
+    "h": 504.94
+  },
+  "tail": {
+    "file": "parts/native_tail.png",
+    "texW": 830,
+    "texH": 1961,
+    "x": 1060,
+    "y": 1460,
+    "w": 395,
+    "h": 933.86
+  },
+  "iris_R": {
+    "file": "parts/native_iris_R.png",
+    "texW": 140,
+    "texH": 168,
+    "x": 894.95,
+    "y": 438.05,
+    "w": 35,
+    "h": 42
+  },
+  "iris_L": {
+    "file": "parts/native_iris_L.png",
+    "texW": 140,
+    "texH": 168,
+    "x": 991.5,
+    "y": 438.15,
+    "w": 35,
+    "h": 42
+  },
+  "sclera_R": {
+    "file": "parts/native_sclera_R.png",
+    "texW": 356,
+    "texH": 238,
+    "x": 857.2,
+    "y": 433.3,
+    "w": 89,
+    "h": 59.5
+  },
+  "lash_open_R": {
+    "file": "parts/native_lash_open_R.png",
+    "texW": 356,
+    "texH": 238,
+    "x": 857.2,
+    "y": 433.3,
+    "w": 89,
+    "h": 59.5
+  },
+  "lash_smile_R": {
+    "file": "parts/native_lash_smile_R.png",
+    "texW": 242,
+    "texH": 102,
+    "x": 884.45,
+    "y": 450.05,
+    "w": 60.5,
+    "h": 25.5
+  },
+  "lower_lid_R": {
+    "file": "parts/native_lower_lid_R.png",
+    "texW": 288,
+    "texH": 88,
+    "x": 870.2,
+    "y": 467.3,
+    "w": 72,
+    "h": 22
+  },
+  "sclera_L": {
+    "file": "parts/native_sclera_L.png",
+    "texW": 356,
+    "texH": 238,
+    "x": 976.2,
+    "y": 433.3,
+    "w": 89,
+    "h": 59.5
+  },
+  "lash_open_L": {
+    "file": "parts/native_lash_open_L.png",
+    "texW": 356,
+    "texH": 238,
+    "x": 976.2,
+    "y": 433.3,
+    "w": 89,
+    "h": 59.5
+  },
+  "lash_smile_L": {
+    "file": "parts/native_lash_smile_L.png",
+    "texW": 264,
+    "texH": 102,
+    "x": 974.7,
+    "y": 450.05,
+    "w": 66,
+    "h": 25.5
+  },
+  "lower_lid_L": {
+    "file": "parts/native_lower_lid_L.png",
+    "texW": 288,
+    "texH": 88,
+    "x": 980.2,
+    "y": 467.3,
+    "w": 72,
+    "h": 22
+  }
+}

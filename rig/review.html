@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI 娘 · WebGL 表情回归</title>
+  <style>
+    body {
+      background: #151721;
+      color: #e3e8fb;
+      font: 14px system-ui;
+      margin: 14px;
+    }
+    h1 {
+      font-size: 19px;
+      margin: 0;
+    }
+    header {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    button {
+      background: #3d4b69;
+      border: 0;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    section {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 3px;
+    }
+    h2 {
+      font-size: 14px;
+      font-weight: 500;
+      margin: 10px 0 3px;
+    }
+    canvas {
+      width: 100%;
+      background: #25283b;
+      cursor: zoom-in;
+    }
+    .light canvas {
+      background: #fff;
+    }
+    canvas:focus {
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      width: min(94vh, 94vw);
+      cursor: zoom-out;
+      z-index: 1;
+      box-shadow: 0 0 0 200vmax #000a;
+    }
+    iframe {
+      position: fixed;
+      left: -850px;
+      top: 0;
+      border: 0;
+    }
+    @media (max-width: 850px) {
+      section {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+  </style>
+  <header>
+    <h1>表情与眼睑回归</h1>
+    <button id="tone">切换底色</button><output>加载中</output>
+  </header>
+  <main></main>
+  <iframe
+    title="实机渲染"
+    width="760"
+    height="760"
+    src="../index.html?char=deepseek&cam=bust&transparent=1&pose=center"
+  ></iframe>
+  <script type="module">
+    const by = (s) => document.querySelector(s);
+    by('#tone').onclick = () => document.body.classList.toggle('light');
+    const stage = by('iframe'),
+      label = by('output');
+    const raf = () => new Promise(requestAnimationFrame);
+    const expressions = ['smile', 'calm', 'surprised', 'shy', 'pout', 'laugh', 'serious', 'sad'];
+    const centres = {
+      glm: [960, 511.15],
+      kimi: [960, 546.55],
+      deepseek: [953, 573],
+      gpt: [961.2, 561.8],
+      qwen: [961.3, 556.6],
+      nainai: [938.8, 513.59],
+    };
+    async function run() {
+      const deadline = performance.now() + 30000;
+      while (!stage.contentWindow.__aichan?.renderer.ready) {
+        if (performance.now() > deadline) throw Error('请检查 WebGL 2 和本地静态服务');
+        await raf();
+      }
+      const api = stage.contentWindow.__aichan,
+        r = api.renderer;
+      const paint = r.render.bind(r);
+      let last,
+        count = 0;
+      // Intercept only this test iframe. Use the production physics state and
+      // production vertex/shader paths for every plate. Leave the live stage alone.
+      r.render = (state) => (last = state);
+      for (const [id, [cx, chin]] of Object.entries(centres)) {
+        if (id !== r.charId) await api.switchCharacter(id, false);
+        last = null;
+        while (!last) await raf();
+        const heading = document.createElement('h2'),
+          row = document.createElement('section');
+        heading.textContent = r.charDef.title;
+        by('main').append(heading, row);
+        const fixed = {
+          ...last,
+          time: 0,
+          breath: 0.5,
+          angleX: 0,
+          angleY: 0,
+          angleZ: 0,
+          eyeBallX: 0,
+          eyeBallY: 0,
+          bodyX: 0,
+          bodyY: 0,
+          bodyZ: 0,
+          bodyDepth: 0,
+          shoulderLift: 0,
+          shoulderRoll: 0,
+          hipX: 0,
+          patBlend: 0,
+          speaking: 0,
+        };
+        for (const field of ['chains', 'springs'])
+          fixed[field] = Object.fromEntries(
+            Object.entries(last[field]).map(([k, v]) => {
+              if (!v) return [k, v];
+              const copy = Object.assign(Object.create(Object.getPrototypeOf(v)), structuredClone(v));
+              copy.reset();
+              return [k, copy];
+            }),
+          );
+        r.camCenter = [cx, chin - 90];
+        r.camTargetCenter = r.camCenter.slice();
+        r.zoomMul = r.getTargetWorldH() / (['glm', 'kimi'].includes(id) ? 440 : 380);
+        function draw(preset, pose = {}) {
+          paint(
+            {
+              ...fixed,
+              ...preset,
+              expressionId: preset.id,
+              tears: Number(preset.id === 'sad'),
+              eyeLOpen: preset.eyeOpen,
+              eyeROpen: preset.eyeOpen,
+              ...pose,
+            },
+            0,
+          );
+          if (r.gl.getError() || !Object.values(r.meshes).every((m) => m.data.every(Number.isFinite)))
+            throw Error(id + ' / ' + preset.id + ' 渲染异常');
+          count++;
+        }
+        for (const key of expressions) {
+          api.bio.setExpression(key);
+          draw(api.bio.expr);
+          const img = document.createElement('canvas');
+          img.width = img.height = 760;
+          img.title = api.bio.expr.label;
+          img.tabIndex = 0;
+          img.setAttribute('aria-label', heading.textContent + ' ' + img.title);
+          img.getContext('2d').drawImage(r.canvas, 0, 0, 760, 760);
+          img.onpointerdown = (e) => {
+            e.preventDefault();
+            if (document.activeElement === img) img.blur();
+            else img.focus();
+          };
+          row.append(img);
+        }
+        api.bio.setExpression('calm');
+        if (id !== 'nainai') {
+          // Move both irises entirely outside the sockets. Sampling beyond
+          // either side must show the same sclera as an empty texture corner.
+          const { gl } = r;
+          const sample = (eyeBallX, eyeBallY) => {
+            draw(api.bio.expr, { eyeBallX, eyeBallY });
+            const w = gl.drawingBufferWidth, h = gl.drawingBufferHeight;
+            const band = Math.floor(h / 3);
+            const pixels = new Uint8Array(w * band * 4);
+            gl.readPixels(0, band, w, band, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+            return pixels;
+          };
+          const empty = sample(32, 32);
+          for (const direction of [-32, 32]) {
+            if (sample(direction, 0).some((v, i) => Math.abs(v - empty[i]) > 2))
+              throw Error(id + ' 虹膜贴图边界溢出到眼白');
+          }
+        }
+        for (let i = 0; i <= 30; i++) {
+          const t = i / 30;
+          draw(api.bio.expr, {
+            eyeLOpen: t,
+            eyeROpen: 1 - t,
+            eyeBallX: t * 2 - 1,
+            angleX: t * 2 - 1,
+            mouthOpen: t,
+            speaking: t,
+            camMouth: true,
+          });
+        }
+        label.textContent = count + ' 帧 · ' + heading.textContent;
+        await raf();
+      }
+      label.textContent = '完成 ' + count + ' 帧 · 无 WebGL 错误或无效顶点';
+      stage.remove();
+    }
+    run().catch((e) => (label.textContent = String(e)));
+  </script>
+</html>

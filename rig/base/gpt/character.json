@@ -1,0 +1,911 @@
+{
+  "id": "gpt",
+  "title": "GPT 娘",
+  "subtitle": "白龙娘",
+  "attribution": "GPT 娘（白龙娘）· 原角色设计：ZipZipPipe（胖次狐）· 设定板参考：lmy414/ai-chan-sheets · CC BY-NC-SA 4.0",
+  "accentColor": "#a48fff",
+  "accentSoft": "rgba(164, 143, 255, 0.24)",
+  "accentBorder": "rgba(190, 174, 255, 0.58)",
+  "hairStyles": [
+    "long"
+  ],
+  "solidInteriorParts": [
+    "face_base",
+    "torso_legs",
+    "arm_std_R",
+    "arm_std_L",
+    "hair_back",
+    "horn_R",
+    "horn_L",
+    "wing_R",
+    "wing_L",
+    "tail"
+  ],
+  "camera": {
+    "fullCenter": [
+      960.0,
+      1275
+    ],
+    "bustCenter": [
+      960.0,
+      500
+    ],
+    "fullWorldH": 2580,
+    "bustWorldH": 1020
+  },
+  "skeleton": {
+    "headPivot": [
+      961.2,
+      549.8
+    ],
+    "hipPivotX": 960.0,
+    "waistPivotY": 965.0,
+    "kneeAnchorY": 1650.0,
+    "footGroundY": 2515.0,
+    "chestTopY": 575.0,
+    "shoulderBotY": 830.0,
+    "shoulderTopY": 585.0
+  },
+  "physics": {
+    "tail": {
+      "omega": 7.2,
+      "zeta": 0.48,
+      "follow": 0.87,
+      "swishOmega0": 10.2,
+      "swishZeta0": 0.68,
+      "swishTimeScale": 1.15
+    }
+  },
+  "motions": [
+    {
+      "id": "dragon_wings",
+      "label": "白龙展翼",
+      "archetype": "dragon_wings"
+    },
+    {
+      "id": "tail_dance",
+      "label": "神龙摆尾",
+      "archetype": "tail_dance"
+    },
+    {
+      "id": "airplane_shy",
+      "label": "害羞垂耳",
+      "archetype": "airplane_shy"
+    },
+    {
+      "id": "starlight",
+      "label": "龙晶圣辉",
+      "archetype": "starlight"
+    }
+  ],
+  "partActions": [
+    {
+      "label": "展翼",
+      "action": "wing_flap",
+      "tip": "双侧白龙骨翼轻拍舒展 (F 切换收翼)",
+      "status": "互动：白龙双翼舒展"
+    },
+    {
+      "label": "抖耳",
+      "action": "ear_twitch",
+      "tip": "双侧尖精灵耳轻颤",
+      "status": "互动：精灵尖耳轻颤"
+    },
+    {
+      "label": "摆尾",
+      "action": "tail_wag",
+      "tip": "银鳞龙尾左右巡摆",
+      "status": "动作：银鳞龙尾巡摆"
+    },
+    {
+      "label": "摸头",
+      "action": "head_pat",
+      "tip": "摸头垂耳闭眼微笑",
+      "status": "互动：摸头 · 龙女微笑"
+    }
+  ],
+  "hitZones": [
+    {
+      "box": [
+        680,
+        35,
+        1240,
+        330
+      ],
+      "action": "head_pat",
+      "status": "互动：摸头 · 龙女微笑"
+    },
+    {
+      "box": [
+        790,
+        330,
+        1130,
+        555
+      ],
+      "action": "face_tilt",
+      "status": "互动：歪头凝视"
+    },
+    {
+      "box": [
+        260,
+        480,
+        680,
+        980
+      ],
+      "action": "wing_flap",
+      "status": "互动：轻触龙翼 · 双翼舒展"
+    },
+    {
+      "box": [
+        1240,
+        480,
+        1660,
+        980
+      ],
+      "action": "wing_flap",
+      "status": "互动：轻触龙翼 · 双翼舒展"
+    },
+    {
+      "box": [
+        1160,
+        1600,
+        1680,
+        2420
+      ],
+      "action": "tail_wag",
+      "status": "互动：拨弄银鳞龙尾"
+    },
+    {
+      "box": [
+        660,
+        560,
+        1260,
+        1600
+      ],
+      "motion": "dragon_wings",
+      "status": "动作：白龙展翼"
+    }
+  ],
+  "layers": [
+    {
+      "type": "back_curtain",
+      "tex": "hair_back",
+      "grid": [
+        24,
+        34
+      ],
+      "ampX": 78.0,
+      "ampY": 34.0
+    },
+    {
+      "type": "articulated_wing",
+      "tex": "wing_R",
+      "grid": [
+        20,
+        16
+      ],
+      "sign": -1,
+      "pivot": [
+        882.0,
+        735.0
+      ],
+      "span": 520.0,
+      "torsoZ": -0.2
+    },
+    {
+      "type": "articulated_wing",
+      "tex": "wing_L",
+      "grid": [
+        20,
+        16
+      ],
+      "sign": 1,
+      "pivot": [
+        1038.0,
+        735.0
+      ],
+      "span": 520.0,
+      "torsoZ": -0.2
+    },
+    {
+      "type": "whip_tail",
+      "tex": "tail",
+      "grid": [
+        16,
+        38
+      ],
+      "idleRoot": [
+        1045.0,
+        1495.0
+      ],
+      "wagCenter": [
+        960.0,
+        1495.0
+      ],
+      "wagHalfSpan": 235.0,
+      "idleLen": 877.8,
+      "activeLen": 1045.9,
+      "idleWidth": 395.0,
+      "activeWidth": 395.0,
+      "idleBaseTheta": 0.4,
+      "idleSinAmp": 0.12,
+      "idleSinFreq": 2.1,
+      "idlePowAmp": -0.24,
+      "idlePowExp": 1.6,
+      "swishCoeffs": [
+        0.98,
+        0.56,
+        0.64
+      ],
+      "maxStepRad": 0.085,
+      "rigidTipStartT": 0.66,
+      "idleCenterU": 0.46,
+      "centerUPoly": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.48
+      ]
+    },
+    {
+      "type": "bell_arm",
+      "mesh": "arm_R",
+      "tex": "arm_std_R",
+      "side": "R",
+      "grid": [
+        20,
+        38
+      ],
+      "socket": [
+        838.0,
+        655.0
+      ],
+      "elbow": [
+        745.0,
+        920.0
+      ],
+      "sleeveStartY": 765.0,
+      "wristLockY": 1275.0,
+      "weldRange": [
+        815.0,
+        680.0
+      ],
+      "floorWeldRange": [
+        1720.0,
+        2440.0
+      ],
+      "shoulderSeamX": [
+        848.0,
+        780.0
+      ],
+      "shoulderSeamY": [
+        705.0,
+        775.0
+      ],
+      "pendGain": 0.045,
+      "chain": "sleeveR"
+    },
+    {
+      "type": "bell_arm",
+      "mesh": "arm_L",
+      "tex": "arm_std_L",
+      "side": "L",
+      "grid": [
+        20,
+        38
+      ],
+      "socket": [
+        1082.0,
+        655.0
+      ],
+      "elbow": [
+        1175.0,
+        920.0
+      ],
+      "sleeveStartY": 765.0,
+      "wristLockY": 1275.0,
+      "weldRange": [
+        815.0,
+        680.0
+      ],
+      "floorWeldRange": [
+        1720.0,
+        2440.0
+      ],
+      "shoulderSeamX": [
+        1072.0,
+        1140.0
+      ],
+      "shoulderSeamY": [
+        705.0,
+        775.0
+      ],
+      "pendGain": 0.045,
+      "chain": "sleeveL"
+    },
+    {
+      "type": "torso_dome",
+      "tex": "torso_legs",
+      "grid": [
+        28,
+        52
+      ],
+      "domeCenterX": 960.0,
+      "domeHalfW": 136.0,
+      "domeYRange": [
+        560.0,
+        650.0,
+        940.0,
+        1080.0
+      ],
+      "chinShadow": {
+        "cx": 960.0,
+        "cy": 568.6,
+        "rx": 34.0,
+        "ry": 14.0,
+        "alpha": 0.07
+      }
+    },
+    {
+      "type": "torso_overlay",
+      "tex": "bodice_collar_overlay",
+      "grid": [
+        14,
+        14
+      ],
+      "centerX": 960.0,
+      "halfW": 135.0,
+      "taperY": [
+        575.0,
+        645.0
+      ]
+    },
+    {
+      "type": "head_accessory",
+      "tex": "horn_R",
+      "grid": [
+        12,
+        18
+      ],
+      "depthZ": -0.14
+    },
+    {
+      "type": "head_accessory",
+      "tex": "horn_L",
+      "grid": [
+        12,
+        18
+      ],
+      "depthZ": -0.14
+    },
+    {
+      "type": "soft_ear",
+      "tex": "ear_R",
+      "grid": [
+        14,
+        10
+      ],
+      "sign": -1,
+      "pivot": [
+        855.5,
+        485.56
+      ],
+      "span": 135.0,
+      "depthZ": -0.06
+    },
+    {
+      "type": "soft_ear",
+      "tex": "ear_L",
+      "grid": [
+        14,
+        10
+      ],
+      "sign": 1,
+      "pivot": [
+        1066.9,
+        485.56
+      ],
+      "span": 135.0,
+      "depthZ": -0.06
+    },
+    {
+      "type": "face_stack",
+      "domeCenter": [
+        961.2,
+        479.08
+      ],
+      "domeRadii": [
+        96.0,
+        85.0
+      ],
+      "poutBandV": 0.77,
+      "blushR": [
+        906.1,
+        486.08
+      ],
+      "blushL": [
+        1016.3,
+        486.08
+      ],
+      "blushRx": 31.0,
+      "blushRy": 16.0,
+      "mouthCenter": [
+        961.2,
+        522.36
+      ],
+      "eyes": {
+        "irisR": "iris_R",
+        "irisL": "iris_L",
+        "centerR": [
+          909.1,
+          463.08
+        ],
+        "centerL": [
+          1013.3,
+          463.08
+        ],
+        "hingeOffsetY": 2.0,
+        "gazeRangeX": 7.8,
+        "gazeRangeY": 4.8,
+        "highlights": [
+          {
+            "dx": -8.2,
+            "dy": -8.0,
+            "rx": 2.4,
+            "ry": 2.6,
+            "alpha": 0.28,
+            "gazeFactor": 0.45,
+            "shiftFactor": 0.65
+          }
+        ]
+      },
+      "baseBlushAlpha": 0.0,
+      "outerBlushAlpha": 0.0,
+      "lipBlushAlpha": 0.04
+    },
+    {
+      "type": "sidelock_pendulum",
+      "tex": "hair_side_R",
+      "grid": [
+        10,
+        26
+      ],
+      "chain": "hairSideL",
+      "weldEndV": 0.14,
+      "headFollowRange": [
+        0.14,
+        0.62
+      ],
+      "ampX": 44.0,
+      "ampY": 17.0,
+      "pivot": [
+        820.22,
+        510.33
+      ]
+    },
+    {
+      "type": "sidelock_pendulum",
+      "tex": "hair_side_L",
+      "grid": [
+        10,
+        26
+      ],
+      "chain": "hairSideR",
+      "weldEndV": 0.14,
+      "headFollowRange": [
+        0.14,
+        0.62
+      ],
+      "ampX": 44.0,
+      "ampY": 17.0,
+      "pivot": [
+        1068.57,
+        510.33
+      ]
+    },
+    {
+      "type": "front_bangs",
+      "tex": "hair_front",
+      "grid": [
+        22,
+        18
+      ],
+      "weldLeftU": 0.18,
+      "weldSpanU": 0.64,
+      "tipRangeV": [
+        0.24,
+        0.88
+      ],
+      "ampX": 25.0,
+      "ampY": 11.0
+    },
+    {
+      "type": "dangling_charm",
+      "tex": "rose_knot_L",
+      "grid": [
+        10,
+        18
+      ],
+      "pivot": [
+        1097.16,
+        404.79
+      ],
+      "freeStartV": 0.38,
+      "spring": "charmR",
+      "swingGain": 0.55,
+      "depthZ": 0.65
+    },
+    {
+      "type": "eyebrow",
+      "tex": "brow_R",
+      "grid": [
+        10,
+        3
+      ],
+      "sign": -1,
+      "alpha": 0.8
+    },
+    {
+      "type": "eyebrow",
+      "tex": "brow_L",
+      "grid": [
+        10,
+        3
+      ],
+      "sign": 1,
+      "alpha": 0.8
+    },
+    {
+      "type": "ahoge_spring",
+      "tex": "ahoge",
+      "grid": [
+        10,
+        14
+      ],
+      "pivot": [
+        964.0,
+        204.0
+      ],
+      "gain": 0.46,
+      "depthZ": 0.46
+    }
+  ],
+  "parts": {
+    "face_base": {
+      "file": "parts/face_base.png",
+      "texW": 761,
+      "texH": 1160,
+      "x": 866.09,
+      "y": 273.16,
+      "w": 190.22,
+      "h": 289.89
+    },
+    "torso_legs": {
+      "file": "parts/torso_legs.png",
+      "texW": 2115,
+      "texH": 5157,
+      "x": 546.3,
+      "y": 461.4,
+      "w": 846.0,
+      "h": 2062.8
+    },
+    "arm_std_R": {
+      "file": "parts/arm_std_R.png",
+      "texW": 1431,
+      "texH": 4638,
+      "x": 314.1,
+      "y": 628.8,
+      "w": 572.4,
+      "h": 1855.2
+    },
+    "arm_std_L": {
+      "file": "parts/arm_std_L.png",
+      "texW": 1482,
+      "texH": 4740,
+      "x": 1034.1,
+      "y": 628.2,
+      "w": 592.8,
+      "h": 1896.0
+    },
+    "bodice_collar_overlay": {
+      "file": "parts/bodice_collar_overlay.png",
+      "texW": 633,
+      "texH": 699,
+      "x": 833.7,
+      "y": 559.8,
+      "w": 253.2,
+      "h": 279.6
+    },
+    "ahoge": {
+      "file": "parts/ahoge.png",
+      "texW": 298,
+      "texH": 341,
+      "x": 913.6,
+      "y": 180.92,
+      "w": 79.62,
+      "h": 91.11
+    },
+    "hair_back": {
+      "file": "parts/hair_back.png",
+      "texW": 2496,
+      "texH": 4640,
+      "x": 356.4,
+      "y": 277.38,
+      "w": 1217.4,
+      "h": 2263.2
+    },
+    "hair_front": {
+      "file": "parts/hair_front.png",
+      "texW": 1438,
+      "texH": 1140,
+      "x": 718.82,
+      "y": 239.16,
+      "w": 384.22,
+      "h": 304.59
+    },
+    "ear_R": {
+      "file": "parts/ear_R.png",
+      "texW": 362,
+      "texH": 184,
+      "x": 770.39,
+      "y": 458.52,
+      "w": 96.72,
+      "h": 49.16
+    },
+    "ear_L": {
+      "file": "parts/ear_L.png",
+      "texW": 362,
+      "texH": 184,
+      "x": 1055.29,
+      "y": 458.52,
+      "w": 96.72,
+      "h": 49.16
+    },
+    "hair_side_R": {
+      "file": "parts/hair_side_R.png",
+      "texW": 757,
+      "texH": 796,
+      "x": 719.09,
+      "y": 498.33,
+      "w": 202.26,
+      "h": 212.68
+    },
+    "hair_side_L": {
+      "file": "parts/hair_side_L.png",
+      "texW": 470,
+      "texH": 796,
+      "x": 1005.78,
+      "y": 498.33,
+      "w": 125.58,
+      "h": 212.68
+    },
+    "horn_R": {
+      "file": "parts/horn_R.png",
+      "texW": 333,
+      "texH": 803,
+      "x": 773.56,
+      "y": 176.71,
+      "w": 103.06,
+      "h": 217.51
+    },
+    "horn_L": {
+      "file": "parts/horn_L.png",
+      "texW": 333,
+      "texH": 803,
+      "x": 1046.24,
+      "y": 176.71,
+      "w": 103.06,
+      "h": 217.51
+    },
+    "rose_knot_L": {
+      "file": "parts/rose_knot_L.png",
+      "texW": 278,
+      "texH": 787,
+      "x": 1060.02,
+      "y": 354.32,
+      "w": 74.28,
+      "h": 210.28
+    },
+    "wing_R": {
+      "file": "parts/wing_R.png",
+      "texW": 1290,
+      "texH": 1085,
+      "x": 298.0,
+      "y": 488.0,
+      "w": 600.0,
+      "h": 504.71
+    },
+    "wing_L": {
+      "file": "parts/wing_L.png",
+      "texW": 1290,
+      "texH": 1086,
+      "x": 1022.0,
+      "y": 488.0,
+      "w": 600.0,
+      "h": 504.94
+    },
+    "tail": {
+      "file": "parts/tail.png",
+      "texW": 830,
+      "texH": 1961,
+      "x": 1060.0,
+      "y": 1460.0,
+      "w": 395.0,
+      "h": 933.86
+    },
+    "iris_R": {
+      "file": "parts/iris_R.png",
+      "x": 892.51,
+      "y": 446.12,
+      "w": 33.97,
+      "h": 31.92,
+      "texW": 436,
+      "texH": 460
+    },
+    "iris_L": {
+      "file": "parts/iris_L.png",
+      "x": 995.91,
+      "y": 446.12,
+      "w": 33.97,
+      "h": 31.92,
+      "texW": 436,
+      "texH": 460
+    },
+    "sclera_R": {
+      "file": "parts/sclera_R.png",
+      "x": 882.56,
+      "y": 444.63,
+      "w": 54.72,
+      "h": 36.9,
+      "texW": 328,
+      "texH": 221
+    },
+    "lash_open_R": {
+      "file": "parts/lash_open_R.png",
+      "x": 871.08,
+      "y": 437.46,
+      "w": 69.77,
+      "h": 21.64,
+      "texW": 996,
+      "texH": 297
+    },
+    "lash_smile_R": {
+      "file": "parts/lash_smile_R.png",
+      "x": 874.27,
+      "y": 452.51,
+      "w": 66.98,
+      "h": 21.14,
+      "texW": 621,
+      "texH": 196
+    },
+    "lower_lid_R": {
+      "file": "parts/lower_lid_R.png",
+      "x": 894.39,
+      "y": 473.41,
+      "w": 30.64,
+      "h": 7.0,
+      "texW": 184,
+      "texH": 42
+    },
+    "brow_R": {
+      "file": "parts/brow_R.png",
+      "x": 881.28,
+      "y": 413.04,
+      "w": 55.63,
+      "h": 10.7,
+      "texW": 603,
+      "texH": 116
+    },
+    "sclera_L": {
+      "file": "parts/sclera_L.png",
+      "x": 985.12,
+      "y": 444.63,
+      "w": 54.72,
+      "h": 36.9,
+      "texW": 328,
+      "texH": 221
+    },
+    "lash_open_L": {
+      "file": "parts/lash_open_L.png",
+      "x": 981.55,
+      "y": 437.46,
+      "w": 69.77,
+      "h": 21.64,
+      "texW": 996,
+      "texH": 297
+    },
+    "lash_smile_L": {
+      "file": "parts/lash_smile_L.png",
+      "x": 981.15,
+      "y": 452.51,
+      "w": 66.98,
+      "h": 21.14,
+      "texW": 621,
+      "texH": 196
+    },
+    "lower_lid_L": {
+      "file": "parts/lower_lid_L.png",
+      "x": 997.37,
+      "y": 473.41,
+      "w": 30.64,
+      "h": 7.0,
+      "texW": 184,
+      "texH": 42
+    },
+    "brow_L": {
+      "file": "parts/brow_L.png",
+      "x": 985.49,
+      "y": 413.04,
+      "w": 55.63,
+      "h": 10.7,
+      "texW": 603,
+      "texH": 116
+    },
+    "nose": {
+      "file": "parts/nose.png",
+      "x": 952.2,
+      "y": 480.8,
+      "w": 18.0,
+      "h": 22.0,
+      "texW": 108,
+      "texH": 132
+    },
+    "mouth_smile": {
+      "file": "parts/mouth_smile.png",
+      "x": 946.95,
+      "y": 517.81,
+      "w": 28.5,
+      "h": 9.1,
+      "texW": 401,
+      "texH": 128
+    },
+    "mouth_calm": {
+      "file": "parts/mouth_calm.png",
+      "x": 952.37,
+      "y": 520.21,
+      "w": 17.67,
+      "h": 4.3,
+      "texW": 193,
+      "texH": 47
+    },
+    "mouth_shy": {
+      "file": "parts/mouth_shy.png",
+      "x": 952.94,
+      "y": 520.38,
+      "w": 16.53,
+      "h": 3.96,
+      "texW": 413,
+      "texH": 99
+    },
+    "mouth_pout": {
+      "file": "parts/mouth_pout.png",
+      "x": 952.08,
+      "y": 520.25,
+      "w": 18.24,
+      "h": 4.22,
+      "texW": 255,
+      "texH": 59
+    },
+    "mouth_surprised": {
+      "file": "parts/mouth_surprised.png",
+      "x": 953.95,
+      "y": 515.95,
+      "w": 14.5,
+      "h": 12.82,
+      "texW": 242,
+      "texH": 214
+    },
+    "mouth_open": {
+      "file": "parts/mouth_open.png",
+      "x": 947.95,
+      "y": 515.39,
+      "w": 26.5,
+      "h": 15.83,
+      "texW": 365,
+      "texH": 218
+    }
+  },
+  "_b01HeadShiftApplied": 12.0
+}

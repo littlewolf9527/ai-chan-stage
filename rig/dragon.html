@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="../" />
+    <title>GPT 白龙 · 原画精修对照</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        color-scheme: dark;
+        --muted: #b1b0ca;
+        --line: #ffffff1f;
+        --accent: #d4c5ff;
+      }
+      body {
+        background: #151421;
+        color: #f7f6fe;
+        font:
+          14px system-ui,
+          sans-serif;
+        margin: 0;
+        display: grid;
+        height: 100dvh;
+        grid-template-rows: auto minmax(200px, 1fr) auto;
+      }
+      header,
+      footer,
+      .group {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      header {
+        justify-content: space-between;
+        gap: 8px;
+        padding: 12px 20px;
+        border-bottom: 1px solid var(--line);
+      }
+      h1 {
+        font-size: 17px;
+        letter-spacing: 0.04em;
+        margin: 0;
+      }
+      button,
+      a {
+        font: inherit;
+        color: inherit;
+        white-space: nowrap;
+        border: none;
+        text-decoration: none;
+        background: none;
+        cursor: pointer;
+        padding: 7px 12px;
+        border-radius: 7px;
+      }
+      a {
+        color: var(--accent);
+      }
+      button:hover,
+      a:hover {
+        background: #ffffff12;
+      }
+      button[aria-pressed='true'] {
+        background: #3c3456;
+        color: #efe7ff;
+        box-shadow: inset 0 0 0 1px #aa94db7d;
+      }
+      .group {
+        gap: 2px;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1px;
+        background: var(--line);
+        position: relative;
+      }
+      figure {
+        position: relative;
+        margin: 0;
+        min-width: 0;
+        background: radial-gradient(ellipse at 50% 44%, #343346, #1b1b2b 80%);
+      }
+      main.light figure {
+        background: #fff;
+      }
+      figcaption {
+        position: absolute;
+        top: 12px;
+        left: 14px;
+        font-size: 13px;
+        padding: 6px 11px;
+        background: #181727cc;
+        border: 1px solid #ffffff1f;
+        border-radius: 7px;
+        color: #ddd8ed;
+        pointer-events: none;
+      }
+      b {
+        font-weight: 600;
+        color: var(--accent);
+        margin-right: 6px;
+      }
+      main:has(#sheet:not([hidden])) figure:last-of-type canvas {
+        margin: auto;
+        width: min(100cqw, 100cqh);
+        height: min(100cqw, 100cqh);
+      }
+      figure {
+        container-type: size;
+      }
+      #sheet {
+        object-fit: contain;
+        background: #fff;
+      }
+      canvas,
+      #sheet {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        inset: 0;
+        touch-action: none;
+      }
+      .credit {
+        position: absolute;
+        bottom: 8px;
+        left: 10px;
+        font-size: 11px;
+        color: #524a65;
+        padding: 3px 8px;
+        background: #ffffffdb;
+      }
+      output {
+        position: absolute;
+        place-self: center;
+        padding: 10px 20px;
+        background: #151421;
+        border-radius: 10px;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        gap: 8px 22px;
+        padding: 12px 16px 14px;
+      }
+      label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      input {
+        width: 112px;
+        accent-color: var(--accent);
+      }
+      @media (max-width: 900px) {
+        body {
+          font-size: 13px;
+        }
+        header,
+        footer {
+          padding: 8px;
+          gap: 4px 12px;
+        }
+        button,
+        a {
+          padding: 6px 9px;
+        }
+        h1 {
+          font-size: 15px;
+        }
+        figcaption {
+          left: 7px;
+          top: 6px;
+          font-size: 11px;
+          padding: 4px 7px;
+        }
+      }
+      @media (max-width: 620px) and (orientation: portrait) {
+        main {
+          grid-template-columns: 1fr;
+          grid-template-rows: 1fr 1fr;
+        }
+        h1 {
+          width: 100%;
+          text-align: center;
+        }
+        header {
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>GPT 白龙 · 原画精修</h1>
+      <div class="group" id="source" aria-label="对照来源">
+        <button data-mode="sheet" aria-pressed="true">设定图</button>
+        <button data-mode="native" aria-pressed="false">换眼前</button>
+        <button data-mode="round" aria-pressed="false">圆眼版</button>
+      </div>
+      <div class="group" id="camera" aria-label="镜头">
+        <button data-mode="detail" aria-pressed="false">眼部</button>
+        <button data-mode="portrait" aria-pressed="false">肖像</button>
+        <button data-mode="bust" aria-pressed="false">半身</button>
+        <button data-mode="full" aria-pressed="false">全身</button>
+      </div>
+      <div class="group">
+        <button id="light">暗底</button>
+        <a href="index.html?char=gpt&amp;cam=bust&amp;bg=dark">精修版舞台 →</a>
+      </div>
+    </header>
+    <main class="light">
+      <figure>
+        <canvas aria-label="对照模型" hidden></canvas>
+        <img id="sheet" src="rig/dragon/references/B01.jpg" alt="白龙微笑设定图" />
+        <figcaption id="legend">B01 · 微笑</figcaption>
+        <a class="credit" href="https://github.com/lmy414/ai-chan-sheets" target="_blank" rel="noopener">
+          原画 胖次狐 · CC BY-NC-SA 4.0 ↗
+        </a>
+      </figure>
+      <figure>
+        <canvas aria-label="原画精修实机"></canvas>
+        <figcaption>
+          <b>实机</b>
+          原画精修
+        </figcaption>
+      </figure>
+      <output>正在加载白龙…</output>
+    </main>
+    <footer>
+      <div class="group" id="expressions" aria-label="表情"></div>
+      <div class="group" id="pose" aria-label="视线">
+        <button data-mode="front" aria-pressed="true">正面</button>
+        <button data-mode="turn" aria-pressed="false">转头</button>
+        <button data-mode="mouse" aria-pressed="false">跟随鼠标</button>
+      </div>
+      <div class="group">
+        <label>
+          眼睛开合
+          <input type="range" min="0" max="100" value="100" />
+        </label>
+        <button id="blink">眨眼</button>
+      </div>
+    </footer>
+    <script type="module">
+      import { BioRigController, EXPRESSIONS } from './engine/physics.js?v=14';
+      import { CharacterRenderer } from './engine/renderer.js?v=40';
+      const $ = (selector) => document.querySelector(selector);
+      const status = $('output');
+      const bio = new BioRigController();
+      let camera = 'portrait',
+        source = 'sheet',
+        light = false,
+        expression = 'smile',
+        pose = 'front',
+        px = 0,
+        py = 0,
+        blinkAt = -1;
+      const slider = $('input');
+      const sheet = $('#sheet');
+      function showSource() {
+        const ref = source === 'sheet';
+        sheet.hidden = $('.credit').hidden = !ref;
+        $('canvas').hidden = ref;
+        const { label, key } = EXPRESSIONS[expression];
+        const code = 'B0' + key;
+        if (ref) {
+          sheet.src = 'rig/dragon/references/' + code + '.jpg';
+          sheet.alt = '白龙' + label + '设定图';
+        }
+        $('#legend').textContent = ref ? code + ' · ' + label : source === 'native' ? '换眼前' : '圆眼版';
+        for (const b of $('#source').children)
+          b.setAttribute('aria-pressed', String(b.dataset.mode === source));
+        for (const b of $('#camera').children)
+          b.setAttribute('aria-pressed', String(!ref && b.dataset.mode === camera));
+      }
+      function setLight(enabled) {
+        $('main').classList.toggle('light', enabled);
+        $('#light').textContent = enabled ? '暗底' : '亮底';
+      }
+      function group(id, select) {
+        const root = $(id);
+        root.addEventListener('click', ({ target }) => {
+          if (!target.dataset.mode) return;
+          for (const b of root.children) b.setAttribute('aria-pressed', String(b === target));
+          select(target.dataset.mode);
+        });
+      }
+      async function load() {
+        const views = Array.from(document.querySelectorAll('canvas'), (c) => new CharacterRenderer(c));
+        let loaded = 'native';
+        await Promise.all(views.map((r, i) => r.loadCharacter('gpt', null, i ? null : loaded)));
+        async function selectSource(mode) {
+          source = mode;
+          showSource();
+          setLight(mode === 'sheet' || light);
+          if (mode === 'sheet' || (mode === loaded && views[0].ready)) {
+            status.hidden = true;
+            return;
+          }
+          status.textContent = '正在切换对照模型…';
+          status.hidden = false;
+          try {
+            const def = await views[0].loadCharacter('gpt', null, mode);
+            if (!def) return;
+            loaded = mode;
+            status.hidden = true;
+          } catch (error) {
+            if (source === mode) status.textContent = error.message;
+          }
+        }
+        group('#source', selectSource);
+        // One controller drives both renderers, including identical saccades, springs and blinks.
+        bio.configure(views[0].charDef.physics, 'gpt');
+        for (const { id, label, key } of Object.values(EXPRESSIONS)) {
+          const button = document.createElement('button');
+          button.textContent = label;
+          button.dataset.mode = id;
+          button.title = key + ' · ' + label;
+          button.setAttribute('aria-pressed', String(id === 'smile'));
+          $('#expressions').append(button);
+        }
+        document.addEventListener('keydown', (event) => {
+          if (event.metaKey || event.ctrlKey || event.altKey || event.repeat) return;
+          if (/^[1-8]$/.test(event.key)) $('#expressions').children[Number(event.key) - 1]?.click();
+        });
+        group('#expressions', (id) => {
+          slider.value = 100;
+          bio.setExpression(id);
+          expression = id;
+          showSource();
+        });
+        group('#camera', (mode) => {
+          camera = mode;
+          if (source === 'sheet') selectSource(loaded);
+        });
+        group('#pose', (mode) => {
+          px = py = 0;
+          pose = mode;
+        });
+        $('#light').onclick = () => {
+          const enabled = !$('main').classList.contains('light');
+          if (source !== 'sheet') light = enabled;
+          setLight(enabled);
+        };
+        $('#blink').onclick = () => (blinkAt = performance.now());
+        for (const { canvas } of views) {
+          canvas.onpointermove = (e) => {
+            const box = canvas.getBoundingClientRect();
+            px = ((e.clientX - box.left) * 2) / box.width - 1;
+            py = 1 - ((e.clientY - box.top) * 2) / box.height;
+          };
+          canvas.onpointerleave = () => (px = py = 0);
+        }
+        status.hidden = true;
+        let last = performance.now();
+        function frame(now) {
+          const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
+          last = now;
+          const t = bio.time,
+            auto = pose === 'turn';
+          const x = auto ? 0.85 * Math.sin(t * 1.14) : pose === 'mouse' ? px : 0;
+          const y = auto ? 0.55 * Math.sin(t * 0.81) : pose === 'mouse' ? py : 0;
+          const state = bio.step(
+            { targetX: x, targetY: y, targetZ: 0.29 * x, bodyPosX: x * 0.32, gazeX: x, gazeY: y },
+            dt,
+          );
+          const elapsed = now - blinkAt;
+          const closure = blinkAt >= 0 && elapsed < 580 ? Math.sin((Math.PI * elapsed) / 580) ** 2 : 0;
+          const opening = (slider.valueAsNumber / 100) * (1 - closure);
+          state.eyeLOpen *= opening;
+          state.eyeROpen *= opening;
+          for (const r of views) {
+            if (r.canvas.hidden || !r.ready) continue;
+            const aspect = r.canvas.clientWidth / Math.max(1, r.canvas.clientHeight);
+            const [cy, h, w] = {
+              sheet: [468.8, 380, 380],
+              detail: [462, 265, 332],
+              portrait: [432, 578, 506],
+              bust: [573, 890, 714],
+              full: [1275, 2580, 2310],
+            }[source === 'sheet' ? 'sheet' : camera];
+            r.camCenter = [961.2, cy];
+            r.camTargetCenter = [961.2, cy];
+            r.zoomMul = r.getTargetWorldH() / Math.max(h, w / aspect);
+            r.render(state, dt);
+          }
+          requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
+      load().catch((e) => (status.textContent = e.message));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+[
+  {
+    "id": "nainai",
+    "label": "奈奈",
+    "tip": "Gemini 娘 · 四角星猫耳（ZipZipPipe 设计）",
+    "enabled": true
+  },
+  {
+    "id": "deepseek",
+    "label": "鲸鱼",
+    "tip": "DeepSeek 娘 · 鲸鱼女仆（ZipZipPipe 设计）",
+    "enabled": true
+  },
+  {
+    "id": "gpt",
+    "label": "白龙",
+    "tip": "GPT 娘 · 银白龙娘（ZipZipPipe 设计）",
+    "enabled": true
+  },
+  {
+    "id": "qwen",
+    "label": "千问",
+    "tip": "通义千问娘 · 国风大小姐（ZipZipPipe 设计）",
+    "enabled": true
+  },
+  {
+    "id": "glm",
+    "label": "GLM",
+    "tip": "智谱 GLM 娘 · 阔耳狐与银铃",
+    "enabled": true
+  },
+  {
+    "id": "kimi",
+    "label": "Kimi",
+    "wip": true,
+    "tip": "Kimi 娘 · 月之暗面",
+    "enabled": true
+  }
+]

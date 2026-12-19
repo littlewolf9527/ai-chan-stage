@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 娘 Live2D · WebGL2 多级摆引擎</title>
+  <link rel="stylesheet" href="./style.css?v=4" />
+</head>
+<body data-bg="light">
+  <canvas id="stage-canvas"></canvas>
+
+  <aside id="sidebar">
+    <header class="panel-head">
+      <div class="title-wrap">
+        <h1 id="char-title">奈奈</h1>
+        <span id="char-subtitle" class="badge-sub" title="基于原生 WebGL2 的多级串联摆与 6DOF 面捕微内核">四角星猫耳</span>
+      </div>
+      <button id="btn-collapse" class="icon-btn" title="收起侧栏 (H)">‹</button>
+    </header>
+
+    <div class="panel-body">
+      <section class="sec">
+        <span class="lbl">角色 <span class="hint" title="一键切换角色卡带（URL 支持 ?char=deepseek|gpt|qwen|nainai|glm|kimi）">?</span></span>
+        <div class="seg" id="seg-char"></div>
+      </section>
+
+      <section class="sec">
+        <span class="lbl">追踪 <span class="hint" title="面捕模式支持 6DOF 头部位移驱动上身摆动与反向摆胯（按 C 重新居中）">?</span></span>
+        <div class="seg" id="seg-track">
+          <button type="button" data-val="mouse" class="active">鼠标</button>
+          <button type="button" data-val="camera">面捕</button>
+          <button type="button" data-val="auto">巡航</button>
+        </div>
+        <div id="cam-preview-wrap" hidden>
+          <video id="cam-video" playsinline muted></video>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="sec-row">
+          <span class="lbl">机位 <span class="hint" title="按住左键拖动模型，滚轮缩放，单击角色互动">?</span></span>
+          <div class="seg" id="seg-cam" style="width: 148px">
+            <button type="button" data-val="full" class="active">全身</button>
+            <button type="button" data-val="bust">半身</button>
+          </div>
+        </div>
+
+        <div class="sec-row" id="row-outfit" hidden>
+          <span class="lbl">服装</span>
+          <div class="seg" id="seg-outfit" role="group" aria-label="服装" style="width: 148px"></div>
+        </div>
+
+        <div class="sec-row" id="row-hair" hidden>
+          <span class="lbl">发型 <span class="hint" title="切换长发与短发造型（快捷键 G，或 URL 加 ?hair=short）">?</span></span>
+          <div class="seg" id="seg-hair" style="width: 148px">
+            <button type="button" data-val="long" class="active">长发</button>
+            <button type="button" data-val="short">短发</button>
+          </div>
+        </div>
+
+        <div class="sec-row">
+          <span class="lbl">背景 <span class="hint" title="快捷键 T 一键切透明底，或 URL 加 ?transparent=1 直推 OBS">?</span></span>
+          <div class="seg" id="seg-bg" style="width: 148px">
+            <button type="button" data-val="light" class="active">亮场</button>
+            <button type="button" data-val="dark">暗场</button>
+            <button type="button" data-val="transparent">透明</button>
+          </div>
+        </div>
+
+        <div class="sec-row">
+          <span class="lbl">口型 <span class="hint" title="使用麦克风音量与人声频段驱动嘴唇与呼吸微动">?</span></span>
+          <button type="button" id="toggle-mic" class="pill-toggle">关闭</button>
+        </div>
+
+        <div class="sec-row">
+          <span class="lbl">巡演 <span class="hint" title="待机时每隔十余秒自动随机播放全身动作">?</span></span>
+          <button type="button" id="toggle-automotion" class="pill-toggle">关闭</button>
+        </div>
+
+        <div class="sec-row">
+          <span class="lbl">网格 <span class="hint" title="快捷键 M 显示实时变形的加密 WebGL2 三角网格">?</span></span>
+          <button type="button" id="toggle-wire" class="pill-toggle">隐藏</button>
+        </div>
+
+        <div class="sec-row">
+          <span class="lbl" title="多级串联摆头发、水袖、披帛、流苏与长尾行波幅度">物理</span>
+          <div style="display:flex;align-items:center;gap:6px">
+            <input id="phys-slider" type="range" min="0" max="1.8" step="0.05" value="1.0" />
+            <span id="phys-val" class="val-num">100%</span>
+          </div>
+        </div>
+
+        <div class="sec-row">
+          <span class="lbl" title="上身 2.5D 侧倾转体、锁骨迟滞与重心反向摆胯幅度">身姿</span>
+          <div style="display:flex;align-items:center;gap:6px">
+            <input id="flow-slider" type="range" min="0" max="1.8" step="0.05" value="1.0" />
+            <span id="flow-val" class="val-num">100%</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <span class="lbl">动作 <span class="hint" title="也可直接点击角色的互动部位，例如头顶或挂饰。可用动作随角色变化。">?</span></span>
+        <div id="motion-grid" class="chip-grid"></div>
+        <div id="part-action-grid" class="chip-grid-4"></div>
+      </section>
+
+      <section class="sec">
+        <span class="lbl">表情</span>
+        <div id="expr-grid" class="chip-grid"></div>
+      </section>
+    </div>
+
+    <footer class="panel-foot">
+      <span class="dot"></span>
+      <span id="status-line">初始化中...</span>
+    </footer>
+  </aside>
+
+  <button id="sidebar-toggle" type="button">控制面板 (H)</button>
+
+  <script type="module" src="./app.js?v=47"></script>
+</body>
+</html>

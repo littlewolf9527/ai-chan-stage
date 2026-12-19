@@ -1,0 +1,20 @@
+{
+  "name": "ai-chan-portrait-tools",
+  "private": true,
+  "scripts": {
+    "build": "node compile.cjs",
+    "test": "node check.cjs && node hd/check.cjs && node check-continuity.cjs",
+    "build:restore": "node dragon/restore.cjs",
+    "build:dragon": "node dragon/build.cjs",
+    "build:hd": "node hd/build.cjs",
+    "build:pair": "node pair.cjs",
+    "unpack:pair": "node unpack.cjs"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.100",
+    "sharp": "0.35.6"
+  }
+}
