@@ -126,6 +126,8 @@ http://127.0.0.1:8772/?char=gpt&outfit=astra&cam=bust&transparent=1
 
 ## 制作与署名
 
-- 角色设计与原始立绘来自 [ZipZipPipe（胖次狐）](https://space.bilibili.com/4168597)，包括《[AI娘化](https://www.pixiv.net/artworks/148186519)》与 [GPT-6 Astra](https://www.bilibili.com/opus/1244428286878023718)。三视图、表情和服装设定来自 [lmy414/ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets)。
+- **AI 娘设计与立绘**　[ZipZipPipe（胖次狐）](https://space.bilibili.com/4168597) 创作了《[AI娘化](https://www.pixiv.net/artworks/148186519)》与 [GPT-6 Astra](https://www.bilibili.com/opus/1244428286878023718) 服装设计。
+- **鲸鱼娘 · DeepSeek**　[上善无形](https://www.bilibili.com/opus/1231977657712771073) 创作了鲸鱼娘，ZipZipPipe（胖次狐）将她改编为 [DeepSeek 娘](https://www.bilibili.com/video/BV1tE9XBbErS/)。分享或改编这一角色时，请保留两位作者的署名。
+- **设定图**　[lmy414/ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets) 补全了三视图、表情和服装细节。
 - AI-Chan Live2D 根据设定补绘并拆分图层，制作网格、表情、物理、动作和两端控制。网页使用独立的 WebGL2 渲染器。[分层与绑定](rig/README.md) · [渲染代码](engine/) · [角色数据](characters/) · [六套设定来源](docs/web.md#署名许可与声明)
 - 非官方同人作品，与相关企业无隶属、赞助或背书关系。分享时请保留原作者、设定图集与本项目署名，附上[许可链接](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)并注明改动。仅限非商业使用，公开分享改编时须按相同方式共享。[完整声明](LICENSE)

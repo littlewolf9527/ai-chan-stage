@@ -126,6 +126,8 @@ http://127.0.0.1:8772/?char=gpt&outfit=astra&cam=bust&transparent=1
 
 ## Making the models
 
-- Original designs and illustrations by [ZipZipPipe (胖次狐)](https://space.bilibili.com/4168597), including [AI娘化](https://www.pixiv.net/artworks/148186519) and [GPT-6 Astra](https://www.bilibili.com/opus/1244428286878023718). Turnarounds, expressions and outfit references by [lmy414/ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets).
+- **Character art.** [ZipZipPipe (胖次狐)](https://space.bilibili.com/4168597) created the [AI娘化 illustrations](https://www.pixiv.net/artworks/148186519) and the [GPT-6 Astra outfit](https://www.bilibili.com/opus/1244428286878023718).
+- **DeepSeek.** [上善无形](https://www.bilibili.com/opus/1231977657712771073) created the original whale character. ZipZipPipe (胖次狐) adapted her into [DeepSeek](https://www.bilibili.com/video/BV1tE9XBbErS/). Please credit both artists when sharing or adapting this character.
+- **Reference sheets.** [lmy414/ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets) provided turnarounds, expressions and outfit details.
 - AI-Chan Live2D adds layered art, rigs, expressions, physics, motions and controls. The browser uses its own WebGL2 renderer. [Rigging notes](rig/README.md) · [Renderer](engine/) · [Character data](characters/) · [Sheet credits](docs/web.en.md#credits-license--disclaimer)
-- Unofficial community work with no corporate affiliation, sponsorship or endorsement. Credit the original artist, sheet collection and this project, link the [license](https://creativecommons.org/licenses/by-nc-sa/4.0/) and note changes. Non-commercial use only. Share adaptations under the same terms. [Full notice](LICENSE)
+- Unofficial community work with no corporate affiliation, sponsorship or endorsement. Credit the artists, sheet collection and this project, link the [license](https://creativecommons.org/licenses/by-nc-sa/4.0/) and note changes. Non-commercial use only. Share adaptations under the same terms. [Full notice](LICENSE)

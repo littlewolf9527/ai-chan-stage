@@ -83,4 +83,4 @@
 
 VTube Studio 官方文档　[iPhone 连接电脑](https://github.com/DenchiSoft/VTubeStudio/wiki/Streaming-to-Mac-PC)　[表情开关](https://github.com/DenchiSoft/VTubeStudio/wiki/Expressions-%28a.k.a.-Stickers-or-Emotes%29)　[macOS 后台热键](https://github.com/DenchiSoft/VTubeStudio/wiki/MacOS-Background-Hotkeys)　[模型设置](https://github.com/DenchiSoft/VTubeStudio/wiki/VTS-Model-Settings)
 
-本模型为非商业社区二次创作，与各模型官方无关，未获其背书或赞助。原始角色设计与立绘归 ZipZipPipe（胖次狐）所有，设定板来自 lmy414/ai-chan-sheets。基于 ai-chan-live2d 制作 Cubism 模型、动作与 VTS 追踪配置。请保留署名并遵守包内 CC BY-NC-SA 4.0 声明。 [查看许可](../../LICENSE)
+本模型为非商业社区二次创作，与各模型官方无关，未获其背书或赞助。鲸鱼娘原作 上善无形，DeepSeek 娘改编与立绘 ZipZipPipe（胖次狐），设定板来自 lmy414/ai-chan-sheets。基于 ai-chan-live2d 制作 Cubism 模型、动作与 VTS 追踪配置。请保留署名并遵守包内 CC BY-NC-SA 4.0 声明。 [查看许可](../../LICENSE)

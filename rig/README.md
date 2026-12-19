@@ -141,4 +141,4 @@ node rig/check.cjs
 - `engine/renderer.js` 让睫毛和眼白共用眼睑轮廓，独立采样虹膜。发根跟头，发梢跟随摆动。转头时优先检查耳后、下颌和领口的遮挡。原画遮住的局部由分层补全，大角度的形状需要人工复核。
 - `engine/physics.js` 在换人时重建表情参数。动作和模拟输入可验证动画状态，真实面捕和麦克风仍需用设备单测。
 
-角色设计来自 ZipZipPipe（胖次狐），设定板来自 [lmy414/ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets)。署名和共享条件见 [项目说明](../README.md) 和 [LICENSE](../LICENSE)。
+AI 娘设计与立绘来自 ZipZipPipe（胖次狐），设定板来自 [lmy414/ai-chan-sheets](https://github.com/lmy414/ai-chan-sheets)。[上善无形](https://www.bilibili.com/opus/1231977657712771073) 创作了鲸鱼娘的原始形象，ZipZipPipe 在此基础上创作了 [DeepSeek 娘](https://www.bilibili.com/video/BV1tE9XBbErS/)。署名和共享条件见 [项目说明](../README.md) 和 [LICENSE](../LICENSE)。
