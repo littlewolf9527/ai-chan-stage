@@ -23,3 +23,9 @@ node_modules/
 /internal_docs/
 /tools/
 /raw_sources/
+
+# Downloadable models and editor projects belong in GitHub Releases.
+*.zip
+*.moc3
+*.cmo3
+*.psd2live
